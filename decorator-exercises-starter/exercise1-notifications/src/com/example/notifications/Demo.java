@@ -23,11 +23,20 @@ public class Demo {
         //      c) Email + Slack
         //      d) Email + WhatsApp + Slack
         //
-        // Example (after you implement):
-        // Notifier smsAndEmail = new SmsDecorator(base, "+91-99999-11111");
-        // smsAndEmail.notify("Build green ✅");
-        //
-        // Notifier full = new SlackDecorator(new WhatsAppDecorator(base, "user_wa"), "deployments");
-        // full.notify("Deployment completed 🚀");
+        // a) Email + SMS
+        Notifier emailSms = new SMSDecorator(base);
+        emailSms.notify("Email + SMS");
+
+        // b) Email + WhatsApp
+        Notifier emailWhatsApp = new WhatsAppDecorator(base);
+        emailWhatsApp.notify("Email + WhatsApp");
+
+        // c) Email + Slack
+        Notifier emailSlack = new SlackDecorator(base);
+        emailSlack.notify("Email + Slack");
+
+        // d) Email + WhatsApp + Slack
+        Notifier emailWhatsAppSlack = new SlackDecorator(new WhatsAppDecorator(base));
+        emailWhatsAppSlack.notify("Email + WhatsApp + Slack");
     }
 }

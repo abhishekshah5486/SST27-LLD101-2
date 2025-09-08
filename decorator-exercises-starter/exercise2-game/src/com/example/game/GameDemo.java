@@ -23,17 +23,22 @@ public class GameDemo {
         //      b) Add GoldenAura (sprite change + buffs)
         //      c) Remove GoldenAura by recomposing (rebuild chain without it)
         //
-        // Example (after you implement):
-        // Character buffed = new DamageBoost(new SpeedBoost(base, 3), 15);
-        // buffed.move();
-        // buffed.attack();
-        //
-        // Character shiny = new GoldenAura(buffed);
-        // shiny.move();
-        // shiny.attack();
-        //
-        // Character withoutAura = buffed; // removal by recomposition
-        // withoutAura.move();
-        // withoutAura.attack();
+        // a) Base + SpeedBoost + DamageBoost
+        Character buffed = new DamageBoost(new SpeedBoost(base, 3), 15);
+        System.out.println("--- Base + SpeedBoost + DamageBoost ---");
+        buffed.move();
+        buffed.attack();
+
+        // b) Add GoldenAura
+        Character shiny = new GoldenAura(buffed);
+        System.out.println("--- + GoldenAura ---");
+        shiny.move();
+        shiny.attack();
+
+        // c) Remove GoldenAura by recomposing
+        Character withoutAura = buffed;
+        System.out.println("--- GoldenAura removed (recomposed) ---");
+        withoutAura.move();
+        withoutAura.attack();
     }
 }
